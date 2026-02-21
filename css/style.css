@@ -1,0 +1,456 @@
+/**
+ * Estilos personalizados para PWA Menu Digital
+ * 
+ * Este archivo contiene todos los estilos CSS personalizados
+ * que complementan Bootstrap 5.
+ * 
+ * Estructura:
+ * 1. Variables CSS
+ * 2. Estilos generales
+ * 3. Componentes
+ * 4. Responsive
+ */
+
+/* ============================================================================
+   1. VARIABLES CSS
+   ============================================================================ */
+
+:root {
+    /* Colores */
+    --color-primary: #10b981;      /* Verde principal */
+    --color-secondary: #f59e0b;    /* Naranja secundario */
+    --color-danger: #ef4444;       /* Rojo para picante */
+    --color-light: #f3f4f6;        /* Fondo claro */
+    --color-dark: #1f2937;         /* Texto oscuro */
+    
+    /* Espaciado */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    
+    /* Bordes */
+    --border-radius: 0.75rem;
+    --border-radius-lg: 1rem;
+    
+    /* Sombras */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    
+    /* Transiciones */
+    --transition: all 0.3s ease;
+}
+
+/* ============================================================================
+   2. ESTILOS GENERALES
+   ============================================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Sección de título con fondo oscuro para mejor contraste */
+main > .container-fluid > .mb-5:first-child {
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    padding: var(--spacing-xl) var(--spacing-lg);
+    border-radius: var(--border-radius-lg);
+    margin-left: -1rem;
+    margin-right: -1rem;
+    margin-top: -2rem;
+    padding-left: calc(1rem + var(--spacing-lg));
+    padding-right: calc(1rem + var(--spacing-lg));
+}
+
+main > .container-fluid > .mb-5:first-child h1 {
+    color: white !important;
+    font-weight: 800;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+main > .container-fluid > .mb-5:first-child p {
+    color: #e5e7eb !important;
+    font-size: 1.1rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-light);
+    color: var(--color-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+/* ============================================================================
+   3. NAVBAR
+   ============================================================================ */
+
+.navbar {
+    background-color: white !important;
+    box-shadow: var(--shadow-sm);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    color: var(--color-dark) !important;
+}
+
+.navbar-brand span {
+    margin-right: var(--spacing-sm);
+}
+
+/* Badge de estado */
+#statusBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 0.875rem;
+}
+
+#statusIcon {
+    font-size: 0.75rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Botones en navbar */
+.navbar .btn-outline-success,
+.navbar .btn-outline-primary {
+    font-size: 0.875rem;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.navbar .btn-outline-success:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+}
+
+.navbar .btn-outline-primary:hover {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+    color: white;
+}
+
+/* ============================================================================
+   4. CATEGORÍAS
+   ============================================================================ */
+
+.category-btn {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border: 2px solid transparent;
+    border-radius: var(--border-radius-lg);
+    background-color: white;
+    color: var(--color-dark);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 0.95rem;
+}
+
+.category-btn:hover {
+    background-color: var(--color-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.category-btn.active {
+    background-color: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+
+/* ============================================================================
+   5. TARJETAS DE PLATOS
+   ============================================================================ */
+
+.dish-card {
+    background-color: white;
+    border: none;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.dish-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.dish-card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background-color: var(--color-light);
+}
+
+.dish-card-body {
+    padding: var(--spacing-lg);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.dish-card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: var(--spacing-sm);
+}
+
+.dish-card-description {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-bottom: var(--spacing-md);
+    flex-grow: 1;
+}
+
+.dish-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--color-light);
+}
+
+.dish-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.dish-spice {
+    display: flex;
+    gap: var(--spacing-xs);
+    font-size: 1.1rem;
+}
+
+.spice-level {
+    color: var(--color-danger);
+    opacity: 0.3;
+}
+
+.spice-level.active {
+    opacity: 1;
+}
+
+/* Badge de vegetariano */
+.badge-vegetarian {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    background-color: var(--color-primary);
+    color: white;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--border-radius);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* ============================================================================
+   6. MENSAJES Y ALERTAS
+   ============================================================================ */
+
+.alert {
+    border: none;
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-lg);
+    margin-top: var(--spacing-xl);
+}
+
+.alert-info {
+    background-color: #dbeafe;
+    color: #1e40af;
+    border-left: 4px solid #3b82f6;
+}
+
+/* ============================================================================
+   7. FOOTER
+   ============================================================================ */
+
+footer {
+    background-color: white;
+    border-top: 1px solid var(--color-light);
+    margin-top: auto;
+}
+
+footer h6 {
+    color: var(--color-dark);
+    font-weight: 700;
+}
+
+footer .text-muted {
+    color: #9ca3af !important;
+}
+
+/* ============================================================================
+   8. ANIMACIONES
+   ============================================================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dish-card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Animación de carga */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* ============================================================================
+   9. RESPONSIVE
+   ============================================================================ */
+
+/* Tablets */
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+    
+    .display-5 {
+        font-size: 2rem;
+    }
+    
+    .category-btn {
+        padding: var(--spacing-md) var(--spacing-lg);
+        font-size: 0.85rem;
+    }
+    
+    .dish-card-image {
+        height: 150px;
+    }
+}
+
+/* Móviles pequeños */
+@media (max-width: 576px) {
+    .container-fluid {
+        padding-left: var(--spacing-md);
+        padding-right: var(--spacing-md);
+    }
+    
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+    
+    .display-5 {
+        font-size: 1.5rem;
+    }
+    
+    .navbar .btn-outline-success,
+    .navbar .btn-outline-primary {
+        font-size: 0.75rem;
+        padding: var(--spacing-xs) var(--spacing-sm);
+        margin-left: var(--spacing-sm) !important;
+    }
+    
+    .category-btn {
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: 0.8rem;
+    }
+    
+    .dish-card-body {
+        padding: var(--spacing-md);
+    }
+    
+    .dish-card-title {
+        font-size: 1rem;
+    }
+    
+    .dish-price {
+        font-size: 1.1rem;
+    }
+}
+
+/* ============================================================================
+   10. MODO OSCURO (Opcional)
+   ============================================================================ */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-light: #111827;
+        --color-dark: #f3f4f6;
+    }
+    
+    body {
+        background-color: #0f172a;
+        color: var(--color-dark);
+    }
+    
+    .navbar,
+    .dish-card,
+    footer {
+        background-color: #1f2937;
+        border-color: #374151;
+    }
+    
+    .category-btn {
+        background-color: #374151;
+        color: var(--color-dark);
+    }
+    
+    .category-btn:hover {
+        background-color: #4b5563;
+    }
+}
+
+/* ============================================================================
+   11. ACCESIBILIDAD
+   ============================================================================ */
+
+/* Focus visible para navegación por teclado */
+.btn:focus-visible,
+.category-btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Reduce motion para usuarios que lo prefieren */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

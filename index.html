@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PWA Menu Digital - Menú de Restaurante Mexicano">
+    <meta name="theme-color" content="#10b981">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg">
+    
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="./manifest.json">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="./css/style.css">
+    
+    <!-- Estilos de Toast (inline para asegurar carga) -->
+    <style>
+        /* Toast Container */
+        #toast-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 400px;
+        }
+        
+        /* Toast Individual */
+        .toast {
+            background: white;
+            border-radius: 8px;
+            padding: 16px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.3s ease-out;
+            border-left: 4px solid #10b981;
+        }
+        
+        /* Variantes */
+        .toast.success { border-left-color: #10b981; background: #f0fdf4; }
+        .toast.error { border-left-color: #ef4444; background: #fef2f2; }
+        .toast.warning { border-left-color: #f59e0b; background: #fffbeb; }
+        .toast.info { border-left-color: #3b82f6; background: #eff6ff; }
+        
+        .toast-icon { font-size: 20px; flex-shrink: 0; }
+        .toast-content { flex: 1; }
+        .toast-title { font-weight: 600; font-size: 14px; margin: 0 0 4px 0; color: #1f2937; }
+        .toast-message { font-size: 13px; margin: 0; color: #6b7280; }
+        
+        .toast.success .toast-title { color: #065f46; }
+        .toast.success .toast-message { color: #047857; }
+        .toast.error .toast-title { color: #7f1d1d; }
+        .toast.error .toast-message { color: #dc2626; }
+        .toast.warning .toast-title { color: #78350f; }
+        .toast.warning .toast-message { color: #d97706; }
+        .toast.info .toast-title { color: #0c2340; }
+        .toast.info .toast-message { color: #2563eb; }
+        
+        .toast-close {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 0;
+            flex-shrink: 0;
+            transition: color 0.2s;
+        }
+        
+        .toast-close:hover { color: #6b7280; }
+        
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(400px); opacity: 0; }
+        }
+        
+        .toast.removing { animation: slideOut 0.3s ease-out; }
+        
+        @media (max-width: 640px) {
+            #toast-container { left: 10px; right: 10px; max-width: none; }
+            .toast { padding: 12px 16px; }
+        }
+    </style>
+    
+    <title>PWA Menu Digital</title>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container-fluid px-4">
+            <!-- Logo -->
+            <a class="navbar-brand fw-bold" href="#">
+                <span class="text-success">🌮</span> Menu Digital
+            </a>
+            
+            <!-- Botón toggle para móvil -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Menú de navegación -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <!-- Indicador de estado -->
+                    <li class="nav-item">
+                        <span class="badge bg-success" id="statusBadge">
+                            <span id="statusIcon">●</span> Online
+                        </span>
+                    </li>
+                    
+                    <!-- Botón de notificaciones -->
+                    <li class="nav-item">
+                        <button class="btn btn-outline-success btn-sm ms-2" id="notificationBtn" title="Activar notificaciones">
+                            🔔 Notificaciones
+                        </button>
+                    </li>
+                    
+                    <!-- Botón de sincronización -->
+                    <li class="nav-item">
+                        <button class="btn btn-outline-primary btn-sm ms-2" id="syncBtn" title="Sincronizar datos">
+                            🔄 Sincronizar
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="py-5">
+        <div class="container-fluid px-4">
+            <!-- Título -->
+            <div class="mb-5">
+                <h1 class="display-5 fw-bold mb-2">Menú de Restaurante</h1>
+                <p class="text-muted">Explora nuestros deliciosos platos mexicanos</p>
+            </div>
+
+            <!-- Filtros de categorías -->
+            <div class="mb-5">
+                <h5 class="fw-bold mb-3">Categorías</h5>
+                <div class="d-flex flex-wrap gap-2" id="categoriesContainer">
+                    <!-- Las categorías se cargarán dinámicamente aquí -->
+                </div>
+            </div>
+
+            <!-- Grid de platos -->
+            <div class="mb-5">
+                <h5 class="fw-bold mb-3" id="categoryTitle">Todos los platos</h5>
+                <div class="row g-4" id="dishesContainer">
+                    <!-- Los platos se cargarán dinámicamente aquí -->
+                </div>
+            </div>
+
+            <!-- Mensaje cuando no hay platos -->
+            <div id="emptyMessage" class="alert alert-info d-none" role="alert">
+                <strong>No hay platos disponibles</strong> en esta categoría. Intenta seleccionar otra.
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light border-top py-4 mt-5">
+        <div class="container-fluid px-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6 class="fw-bold">PWA Menu Digital</h6>
+                    <p class="text-muted small">Menú de Restaurante Mexicano - Dev Day 2026</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-muted small">
+                        Funciona offline • Instalable • Rápido y confiable
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Scripts de la aplicación -->
+    <script src="./js/config.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/toast.js"></script>
+    <script src="./js/notifications.js"></script>
+    <script src="./js/server-notifications.js"></script>
+    <script src="./js/sync.js"></script>
+    <script src="./js/app.js"></script>
+    <script src="./js/sw-register.js"></script>
+</body>
+</html>

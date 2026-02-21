@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Fondo -->
+  <rect width="512" height="512" fill="#10b981" rx="100"/>
+  
+  <!-- Taco grande -->
+  <g transform="translate(256, 256)">
+    <!-- Shell del taco -->
+    <path d="M -100 -50 Q -100 -110 0 -120 Q 100 -110 100 -50 L 80 60 Q 0 80 -80 60 Z" fill="#f59e0b" stroke="#d97706" stroke-width="4"/>
+    
+    <!-- Relleno (lechuga) -->
+    <ellipse cx="0" cy="-15" rx="70" ry="30" fill="#22c55e"/>
+    
+    <!-- Carne -->
+    <ellipse cx="0" cy="15" rx="65" ry="25" fill="#dc2626"/>
+    
+    <!-- Queso -->
+    <ellipse cx="0" cy="35" rx="55" ry="20" fill="#fbbf24"/>
+    
+    <!-- Tomate -->
+    <circle cx="-25" cy="20" r="10" fill="#ef4444"/>
+    <circle cx="25" cy="25" r="10" fill="#ef4444"/>
+    
+    <!-- Cebolla -->
+    <circle cx="0" cy="40" r="8" fill="#f3f4f6"/>
+    
+    <!-- Cilantro -->
+    <circle cx="-15" cy="-5" r="5" fill="#16a34a"/>
+    <circle cx="15" cy="-5" r="5" fill="#16a34a"/>
+  </g>
+</svg>
